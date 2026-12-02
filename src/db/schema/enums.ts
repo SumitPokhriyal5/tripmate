@@ -38,6 +38,14 @@ export const activityCategoryEnum = pgEnum("activity_category", [
   "other",
 ]);
 
+/** What produced an itinerary version; shown in the history UI. */
+export const itineraryChangeSourceEnum = pgEnum("itinerary_change_source", [
+  "manual_edit",
+  "ai_generation",
+  "ai_suggestion",
+  "restore",
+]);
+
 // ─── Budget ───────────────────────────────────────────────────────────
 
 /** Personal expenses belong to one member; shared ones are split. */
@@ -100,6 +108,8 @@ export const messageRoleEnum = pgEnum("message_role", [
 export type TripRole = (typeof tripRoleEnum.enumValues)[number];
 export type InvitationStatus = (typeof invitationStatusEnum.enumValues)[number];
 export type ActivityCategory = (typeof activityCategoryEnum.enumValues)[number];
+export type ItineraryChangeSource =
+  (typeof itineraryChangeSourceEnum.enumValues)[number];
 export type ExpenseScope = (typeof expenseScopeEnum.enumValues)[number];
 export type ExpenseCategory = (typeof expenseCategoryEnum.enumValues)[number];
 export type ExpenseSplitMethod =
